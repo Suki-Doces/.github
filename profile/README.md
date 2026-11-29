@@ -1,242 +1,163 @@
-# Suki Doces - Organization
+# 🍰 Suki Doces - E-commerce API & Organization
 
-## Sobre o Projeto
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![TypeORM](https://img.shields.io/badge/TypeORM-FE0902?style=for-the-badge&logo=typeorm&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
-A **Suki Doces** é uma plataforma de e-commerce desenvolvida para oferecer uma experiência moderna, prática e segura na compra de doces e produtos para eventos. O sistema foi projetado para atender tanto consumidores que desejam realizar compras rápidas quanto clientes que precisam organizar festas e comemorações com eficiência.
+## 📖 Sobre o Projeto
 
-A proposta é unir uma interface intuitiva, catálogo organizado, métodos de pagamento modernos e um painel administrativo completo para gerenciamento do negócio.
+A **Suki Doces** é uma plataforma de e-commerce completa, desenvolvida para oferecer uma experiência moderna, prática e segura na compra de doces e produtos para eventos. O sistema une uma interface intuitiva para o cliente, catálogo organizado, métodos de pagamento modernos e um painel administrativo robusto.
 
----
-
-## Objetivo do Sistema
-
-O principal objetivo da plataforma é proporcionar uma experiência de compra simples, agradável e eficiente, permitindo que os clientes encontrem produtos facilmente, realizem pedidos com segurança e acompanhem todo o processo até a entrega.
-
-Além disso, o sistema oferece ferramentas administrativas para controle de estoque, gerenciamento de produtos, acompanhamento de pedidos e análise de vendas.
-
----
-
-## Público-Alvo
-
-### Jovens e Universitários (18 a 25 anos)
-
-* Compras para consumo próprio;
-* Presentes e pequenas comemorações;
-* Busca por praticidade, rapidez e preços acessíveis.
-
-### Pais e Responsáveis (35 a 45 anos)
-
-* Organização de festas e eventos;
-* Compras em maior volume;
-* Necessidade de variedade, confiança e facilidade de pagamento.
+O grande diferencial técnico deste projeto é o seu **Back-end**, construído utilizando os mais altos padrões de mercado: **Clean Architecture**, **NestJS**, testes automatizados com **Jest** e uma esteira de **CI/CD** madura no GitHub Actions.
 
 ---
 
-## Principais Funcionalidades
+## 🎯 Objetivo do Sistema
 
-### Área do Cliente
-
-* Cadastro e autenticação de usuários;
-* Catálogo completo de produtos;
-* Busca e filtros por categorias;
-* Carrinho de compras dinâmico;
-* Finalização de pedidos;
-* Pagamento via Pix, cartão e boleto;
-* Acompanhamento do status dos pedidos;
-* Histórico de compras.
-
-### Área Administrativa
-
-* Gerenciamento de produtos;
-* Controle de estoque;
-* Cadastro e edição de categorias;
-* Gestão de pedidos;
-* Controle de clientes;
-* Relatórios de vendas;
-* Dashboard administrativo;
-* Sistema de notificações.
+Proporcionar uma experiência de compra fluida e segura para os clientes, permitindo busca de produtos, checkout otimizado e acompanhamento de pedidos. Para os administradores, fornecer ferramentas precisas de controle de estoque, gestão de pedidos, dashboard de vendas e sistema de notificações.
 
 ---
 
-## Requisitos do Sistema
+## 👥 Público-Alvo
 
-### Requisitos Funcionais
-
-| Código | Descrição                             |
-| ------ | ------------------------------------- |
-| RF01   | Cadastro de clientes                  |
-| RF02   | Login e autenticação                  |
-| RF03   | Exibição do catálogo de produtos      |
-| RF04   | Busca e filtros por categoria         |
-| RF05   | Adicionar e remover itens do carrinho |
-| RF06   | Cálculo automático do valor total     |
-| RF07   | Finalização de pedidos                |
-| RF08   | Processamento de pagamentos           |
-| RF09   | Acompanhamento de pedidos             |
-| RF10   | Gerenciamento de produtos             |
-| RF11   | Controle de estoque                   |
-| RF12   | Emissão de relatórios administrativos |
-
-### Requisitos Não Funcionais
-
-| Código | Descrição                                          |
-| ------ | -------------------------------------------------- |
-| RNF01  | Interface responsiva                               |
-| RNF02  | Tempo de carregamento inferior a 3 segundos        |
-| RNF03  | Criptografia de senhas                             |
-| RNF04  | Proteção de dados dos usuários                     |
-| RNF05  | Compatibilidade com Chrome, Firefox, Edge e Safari |
-| RNF06  | Interface intuitiva e acessível                    |
-| RNF07  | Disponibilidade contínua da aplicação              |
+*   **Jovens e Universitários (18 a 25 anos):** Foco em praticidade, rapidez e compras para consumo próprio ou pequenas comemorações.
+*   **Pais e Responsáveis (35 a 45 anos):** Organização de eventos, compras em maior volume e necessidade de variedade e confiança no pagamento.
 
 ---
 
-## Regras de Negócio
+## ✨ Principais Funcionalidades
 
-### RN01 - Frete Grátis
+### 🛒 Área do Cliente
+*   Cadastro, autenticação e verificação de e-mail.
+*   Catálogo de produtos com busca, filtros e paginação.
+*   Carrinho de compras dinâmico (sincronizado via API).
+*   Checkout idempotente (seguro contra duplo clique/reconexão).
+*   Pagamento via Pix, Cartão e Boleto.
+*   Acompanhamento de status e histórico de compras.
+*   Cancelamento de pedidos (dentro da janela permitida).
 
-Pedidos acima de **R$ 50,00** recebem frete gratuito.
-
-### RN02 - Controle de Estoque
-
-Produtos sem estoque disponível não podem ser adicionados ao carrinho.
-
-### RN03 - Cancelamento de Pedidos
-
-O cancelamento pode ser realizado em até **2 horas após a confirmação da compra**.
-
-### RN04 - Cupons Promocionais
-
-Cupons e promoções podem ser aplicados durante o checkout.
-
-### RN05 - Política de Devolução
-
-As devoluções seguem as diretrizes do Código de Defesa do Consumidor.
+### 🛡️ Área Administrativa
+*   CRUD de produtos e categorias.
+*   Controle rigoroso de estoque (protegido contra concorrência).
+*   Gestão de pedidos e clientes.
+*   Dashboard com métricas de vendas e produtos em destaque.
+*   Sistema de notificações assíncronas.
+*   Gestão de Webhooks e Feature Flags.
 
 ---
 
-## Estrutura do Banco de Dados
+## 🏗️ Arquitetura da Aplicação (Clean Architecture)
 
-O banco de dados foi modelado para garantir integridade, desempenho e escalabilidade, permitindo que todas as operações da plataforma sejam realizadas de forma segura e eficiente.
-
-### Tabelas Principais
-
-| Tabela          | Descrição                           |
-| --------------- | ----------------------------------- |
-| administradores | Dados de acesso dos administradores |
-| logs_admin      | Registro de ações administrativas   |
-| clientes        | Informações dos clientes            |
-| enderecos       | Endereços vinculados aos clientes   |
-| categorias      | Categorias dos produtos             |
-| produtos        | Catálogo de produtos                |
-| cupons          | Controle de cupons promocionais     |
-| pedidos         | Informações dos pedidos             |
-| itens_pedido    | Produtos associados aos pedidos     |
-
----
-
-## Relacionamentos
-
-### Clientes → Endereços
-
-* Um cliente pode possuir vários endereços.
-* Exclusão em cascata configurada.
-
-### Categorias → Produtos
-
-* Uma categoria pode conter vários produtos.
-
-### Clientes → Pedidos
-
-* Um cliente pode realizar diversos pedidos.
-* Mantém o histórico completo de compras.
-
-### Pedidos → Itens do Pedido
-
-* Um pedido possui um ou mais itens.
-* Cada item está vinculado a um produto.
-
-### Pedidos → Cupons
-
-* Permite aplicação de descontos promocionais.
-
-### Administradores → Logs
-
-* Todas as ações administrativas ficam registradas para auditoria e rastreabilidade.
-
----
-
-## Tecnologias Utilizadas
-
-### Front-end
-
-* Angular
-* TypeScript
-* HTML5
-* CSS3
-
-### Back-end
-
-* Node.js
-* Express.js
-* Prisma ORM
-
-### Banco de Dados
-
-* MySQL
-
-### Infraestrutura
-
-* Vercel
-* Render
-* Cloudinary
-
----
-
-## Arquitetura da Aplicação
-
-O projeto segue uma arquitetura em camadas, promovendo organização, manutenção e escalabilidade.
+O back-end foi refatorado para seguir os princípios da **Clean Architecture (Arquitetura Limpa)**, garantindo que as regras de negócio (Domínio) sejam independentes de frameworks, bancos de dados e interfaces de usuário.
 
 ### Estrutura Principal
-
 ```text
 src/
-├── controllers/
-├── services/
-├── routes/
-├── middlewares/
-├── prisma/
-├── lib/
-└── server.js
+├── domain/          # Entidades puras, enums, erros e interfaces de repositório
+├── application/     # Casos de Uso (Use Cases) e Portas (Interfaces de serviços)
+├── infrastructure/  # Implementações (TypeORM, Redis, Cloudinary, Sentry, Bcrypt)
+└── presentation/    # Controllers, DTOs, Middlewares e módulos HTTP (NestJS)
 ```
 
-### Camadas
+## Princípios Aplicados
 
-* **Controllers:** recebem e tratam as requisições.
-* **Services:** concentram as regras de negócio.
-* **Routes:** definem os endpoints da API.
-* **Middlewares:** autenticação, validações e tratamento de erros.
-* **Prisma ORM:** comunicação com o banco de dados.
-* **MySQL:** armazenamento das informações.
+- **Inversão de Dependência (DIP):** As camadas internas (`domain` e `application`) não conhecem as camadas externas (`infrastructure` e `presentation`).
+- **Composition Root:** O `InfrastructureModule` é responsável pela injeção de todas as dependências.
+- **Validação Arquitetural:** Um script customizado (`check:architecture`) é executado no CI para impedir imports inválidos que possam comprometer a arquitetura.
 
----
+## 🚀 Tecnologias Utilizadas
 
-## Objetivo Acadêmico
+### Front-end (Sites e Apps)
 
-O projeto foi desenvolvido como uma aplicação completa de e-commerce, aplicando conceitos de:
+- **Angular:** Website.
+- **React Native / Expo:** Aplicativo mobile.
+- **TypeScript, HTML5 e CSS3.**
 
-* Desenvolvimento Web Full Stack;
-* APIs REST;
-* Banco de Dados Relacional;
-* Arquitetura em Camadas;
-* Autenticação e Autorização;
-* Integração com serviços externos;
-* Boas práticas de desenvolvimento de software.
+### Back-end (Núcleo deste Repositório)
 
----
+- **Framework:** NestJS (Node.js).
+- **ORM:** TypeORM.
+- **Banco de Dados:** MySQL 8.0.
+- **Cache:** Redis (com fallback para memória local).
+- **Observabilidade:** Sentry (APM) e Prometheus (métricas).
+- **Autenticação:** JWT (Access Tokens e Refresh Tokens rotativos).
+- **Testes:** Jest (122 testes e 100% de cobertura nas entidades core).
+- **CI/CD:** GitHub Actions e Dependabot.
 
-## Equipe
+## ⚖️ Regras de Negócio (Core)
 
-Projeto desenvolvido para a organização e gestão da **Suki Doces**, com foco em proporcionar uma experiência moderna para clientes e administradores.
+- **RN01 - Frete:** O frete é calculado por zona (CEP/Estado). Há frete grátis para pedidos acima do limite definido para cada zona (ex.: R$ 100 na região metropolitana de SP).
 
+- **RN02 - Controle de Estoque:** O estoque sofre decremento atômico diretamente no banco de dados, evitando *race conditions* (condições de corrida) em compras simultâneas.
 
+- **RN03 - Cancelamento:** Os pedidos podem ser cancelados em até 2 horas após a confirmação. O estoque é devolvido automaticamente.
+
+- **RN04 - Idempotência:** O checkout exige uma `Idempotency-Key` no header da requisição, impedindo a criação de pedidos duplicados em caso de falhas de rede.
+
+- **RN05 - Cupons:** Os cupons são aplicados durante o checkout, com validação de expiração e cálculo de descontos percentuais ou fixos.
+
+## 🗄️ Estrutura do Banco de Dados
+
+O banco de dados foi modelado utilizando **Migrations do TypeORM**, garantindo versionamento e integridade relacional.
+
+### Principais Tabelas
+
+| Tabela | Descrição |
+|---|---|
+| `usuario` | Clientes |
+| `administradores` | Administradores |
+| `produtos` | Produtos cadastrados |
+| `categorias` | Categorias de produtos |
+| `pedidos` | Pedidos realizados |
+| `itens_pedido` | Itens associados aos pedidos |
+| `carrinho_itens` | Itens dos carrinhos |
+| `cupons` | Cupons de desconto |
+| `notificacoes` | Notificações do sistema |
+| `webhooks` | Integrações via webhooks |
+| `featureFlags` | Controle de funcionalidades |
+| `refresh_sessions` | Gerenciamento seguro de tokens |
+
+## 🧪 Qualidade de Software e DevOps
+
+Este projeto prioriza a manutenibilidade, a estabilidade e a qualidade do código.
+
+### Testes Automatizados
+
+Mais de 120 testes automatizados, entre testes de integração (E2E) e unitários, validam os principais fluxos da aplicação, incluindo:
+
+- Checkout.
+- Webhooks.
+- Cache.
+- Autenticação.
+
+### Integração Contínua (CI)
+
+A cada `push` na branch `master`, o **GitHub Actions** executa automaticamente as seguintes etapas:
+
+1. Inicializa um banco de dados MySQL efêmero.
+2. Executa as migrations.
+3. Executa o Linter e o Type-check (`tsc --noEmit`).
+4. Executa os 122 testes automatizados com relatório de cobertura.
+5. Valida as regras de dependência da arquitetura.
+6. Gera o build de produção.
+
+### Outras Práticas
+
+- **Dependabot:** Monitora atualizações de dependências, que são validadas automaticamente pelo CI antes do merge.
+- **Conventional Commits:** Padronização do histórico de commits utilizando convenções como `feat`, `fix`, `test` e `ci`.
+
+## 👨‍💻 Equipe e Objetivo Acadêmico
+
+Projeto desenvolvido para a organização e gestão da **Suki Doces**, servindo como aplicação prática de conceitos avançados de Engenharia de Software.
+
+### Conhecimentos Aplicados
+
+- Desenvolvimento Web Full Stack.
+- APIs RESTful escaláveis.
+- Arquitetura de Software (Clean Architecture e DDD).
+- Testes automatizados (TDD/BDD).
+- Integração e Entrega Contínuas (CI/CD).
+- Observabilidade e Segurança de Aplicações.
